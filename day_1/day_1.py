@@ -8,7 +8,7 @@
 #python -m pip install pandas (just pip install is usually fine)
 import pandas as pd
 
-df = pd.read_csv('./day_1/part_1.txt', header=None)
+df = pd.read_csv('./day_1/day_1.txt', header=None)
 # print(df.Series.mode().tolist())
 df_sorted = df.sort_values(by=0).reset_index(drop=True) # this serves no value
 # print(df.info())
