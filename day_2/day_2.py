@@ -24,6 +24,7 @@ df = pd.read_csv('./day_2/input.txt', header=None)
 # part 2 
 # input is missing y!
 # solution should still work for any input
+# instructions say we start at r
 
 df_column = df[0]
 # print (df_string)
@@ -47,4 +48,14 @@ distance -= 5
         
 
 print(new_string, len(new_string), distance)
+
+# note due to how strings are immutable in python:
+# for cleaner and much better complexity use list:
+new_chars = []
+
+# inside the loop:
+new_chars.append(char)
+
+# after the loop:
+new_string = "".join(new_chars)
     
