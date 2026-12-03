@@ -1,24 +1,49 @@
 import pandas as pd
 
-# part 1
 df = pd.read_csv('./day_2/input.txt', header=None)
-df_list = list(df.values)
+
+
+# part 1 (can also just use df[0] and do almost exact same on Series object)
+# df_list = list(df.values)
+# roygbv = 'roygbv'*10**5
+# distance = 0
+# i = 0
+# for char in df_list[0][0]:
+#     if char == roygbv[i]:
+#         i+=6
+#         distance += 6
+#         continue
+#     while roygbv[i] != char:
+#         distance += 1
+#         i+=1
+#     print (char, distance)
+
+# print(distance)
+
+
+# part 2 
+# input is missing y!
+df_column = df[0]
+# print (df_string)
 roygbv = 'roygbv'*10**5
+just_roygbv = "roygbv"
 distance = 0
-i = 0
 count = 0
-for char in df_list[0][0]:
-    if char == roygbv[i]:
-        i+=6
-        distance += 6
-        continue
-    while roygbv[i] != char:
-        distance += 1
-        i+=1
-    count += 1
-    print (char, distance)
+new_string = ""
+temp_char = ""
+i=0
+while i < len(just_roygbv):
+    for char in df_column[0]:
+        if just_roygbv[-i] == char:
+            temp_char = char
+            new_string+=char
+            distance+=6
 
-print(distance)
+    i+=1
+distance -= (1 + 1 + 1 + 2) # no y
 
+# this is manual correction for each jump between consecutive segments. ideally need programmatic solution
+        
 
-# part 2    
+print(new_string, len(new_string), distance)
+    
