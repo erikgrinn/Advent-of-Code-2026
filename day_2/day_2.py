@@ -23,6 +23,8 @@ df = pd.read_csv('./day_2/input.txt', header=None)
 
 # part 2 
 # input is missing y!
+# solution should still work for any input
+
 df_column = df[0]
 # print (df_string)
 roygbv = 'roygbv'*10**5
@@ -38,11 +40,10 @@ while i < len(just_roygbv):
             temp_char = char
             new_string+=char
             distance+=6
-
     i+=1
-distance -= (1 + 1 + 1 + 2) # no y
+# distance -= (1 + 1 + 1 + 2) # no y
+distance -= 5
 
-# this is manual correction for each jump between consecutive segments. ideally need programmatic solution
         
 
 print(new_string, len(new_string), distance)
