@@ -24,30 +24,32 @@ df = pd.read_csv('./day_2/input.txt', header=None)
 # part 2 
 # input is missing y!
 # solution should still work for any input
-# instructions say we start at r
 
 df_column = df[0]
-# print (df_string)
-roygbv = 'roygbv'*10**5
 just_roygbv = "roygbv"
 distance = 0
-count = 0
 new_string = ""
-temp_char = ""
+temp_char = "r" # instructions say we start at r
 i=0
+my_set = set()
 while i < len(just_roygbv):
+    # for char in 'rvvvrvvvrvvvvvvrrrr':
     for char in df_column[0]:
         if just_roygbv[-i] == char:
+            difference = just_roygbv.index(temp_char) - just_roygbv.index(char) 
+            # r to v (beginning to end loop fix)
+            if difference == -5:
+                distance -= 1 
+            else:
+                distance -= difference
+            # my_set.add(difference)
             temp_char = char
             new_string+=char
             distance+=6
     i+=1
 # distance -= (1 + 1 + 1 + 2) # no y
-distance -= 5
 
-        
-
-print(new_string, len(new_string), distance)
+print(new_string, len(new_string), distance, my_set)
 
 # note due to how strings are immutable in python:
 # for cleaner and much better complexity use list:
