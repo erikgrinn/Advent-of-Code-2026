@@ -9,3 +9,5 @@ print(grid[0][0])  # first row, first column
 print(len(grid), len(grid[0]))  # rows, columns
 
 # 141 x 141
+# brute force: start with smallest square, go through each possible position
+# increase size, repeat
